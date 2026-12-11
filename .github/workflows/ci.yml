@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests (stdlib only, nothing to install, no keys, no network)
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: Smoke-test the samples, the budget gate and the no-key AI path
+        run: |
+          PYTHONPATH=src python -m agentreceipts report examples/agent-runs.jsonl --pricing examples/pricing.example.json
+          PYTHONPATH=src python -m agentreceipts report examples/agent-runs.csv --pricing examples/pricing.example.json --format markdown > /tmp/receipts.md
+          PYTHONPATH=src python -m agentreceipts report examples/agent-runs.jsonl --json > /tmp/receipts.json
+          PYTHONPATH=src python -m agentreceipts pricing-template > /tmp/pricing.json
+          env -u OPENAI_API_KEY -u AGENTRECEIPTS_LLM_API_KEY PYTHONPATH=src python -m agentreceipts report examples/agent-runs.jsonl --pricing examples/pricing.example.json --summary-only --explain
+          ! PYTHONPATH=src python -m agentreceipts report examples/agent-runs.jsonl --pricing examples/pricing.example.json --max-cost 2 --summary-only
