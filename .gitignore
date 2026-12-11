@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+# run logs can contain prompts, client names and costs — never commit real ones
+*.jsonl
+*.ndjson
+*.csv
+!examples/*.jsonl
+!examples/*.csv
+pricing.json
+receipts.md
+receipts.json
+.env

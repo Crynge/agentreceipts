@@ -1,0 +1,10 @@
+{
+  "_warning": "EXAMPLE PLACEHOLDERS ONLY. These model names are fictional and these numbers are invented round numbers - they are NOT current prices for any real provider. Replace every entry with the models you actually run and the rates from your provider's pricing page or your contract, and re-check them when prices change. agentreceipts cannot know what you are billed.",
+  "currency": "USD",
+  "unit": "per_1m_tokens",
+  "models": {
+    "example-large-1":     { "input": 3.0, "output": 15.0, "cached_input": 0.3,  "cache_write": 3.75 },
+    "example-small-1":     { "input": 0.2, "output": 0.8,  "cached_input": 0.02 },
+    "example-reasoning-1": { "input": 2.0, "output": 8.0,  "cached_input": 0.2 }
+  }
+}

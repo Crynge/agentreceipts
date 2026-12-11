@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentreceipts"
+version = "0.1.0"
+description = "LLM cost tracking and AI agent audit receipts from JSONL/CSV run logs — tokens, per-task cost, tool calls, runaway loops, budget gates. Local, free, no API keys"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sameer Alam" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["llm-cost-tracking", "ai-agents", "agent-observability", "token-usage", "llm-observability", "cost-audit", "jsonl", "cli"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.scripts]
+agentreceipts = "agentreceipts.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Crynge/agentreceipts"
+
+[tool.setuptools.packages.find]
+where = ["src"]

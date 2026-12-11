@@ -1,0 +1,9 @@
+Task ID,Timestamp,Model,Input Tokens,Output Tokens,Cached Tokens,Tool,Duration Ms,Cost USD,Error,Attempt
+invoice-extraction-311,2026-12-08 11:02:10,example-small-1,8400,620,3000,read_pdf,4100,,,1
+invoice-extraction-311,2026-12-08 11:02:38,example-small-1,9100,580,3000,read_pdf,3800,,,1
+invoice-extraction-311,2026-12-08 11:03:12,example-small-1,7900,640,3000,write_sheet,3600,,,1
+invoice-extraction-311,2026-12-08 11:03:55,example-small-1,8600,0,3000,read_pdf,12000,,OCR timeout,2
+invoice-extraction-311,2026-12-08 11:04:20,example-small-1,8600,610,3000,write_sheet,4200,,,2
+weekly-report-077,2026-12-10 09:00:05,example-large-1,24000,1800,0,query_analytics,15200,0.099,,1
+weekly-report-077,2026-12-10 09:01:12,example-large-1,31000,2400,0,query_analytics;make_chart,19800,0.129,,1
+weekly-report-077,2026-12-10 09:02:40,example-large-1,18000,3100,0,send_email,22400,0.1005,,1
